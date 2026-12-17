@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> FORMULARIO DE REGISTRO </title>
+
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 30px auto; padding: 20px; }
+        h2 { text-align: center; color: #2c3e50; }
+        .grupo { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #34495e; }
+        input, select, textarea { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; }
+        .error { color: #e74c3c; font-size: 13px; margin-top: 3px; }
+        button { background: #3498db; color: white; padding: 10px 15px; border: none; border-radius: 4px; font-size: 16px; width: 100%; cursor: pointer; }
+        button:hover { background: #2980b9; }
+    </style>
+
+</head>
+<body>
+
+<h2> REGISTRO DE USUARIO </h2>
+
+<form th:action="@{/guardar}" th:object="${usuario}" method="post">
+
+    <div class="grupo">
+        <label>Nombre:</label>
+        <input type="text" th:field="*{nombre}">
+        <div class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+    </div>
+
+    <div class="grupo">
+        <label>Apellido:</label>
+        <input type="text" th:field="*{apellido}">
+        <div class="error" th:if="${#fields.hasErrors('apellido')}" th:errors="*{apellido}"></div>
+    </div>
+
+    <div class="grupo">
+        <label>Correo:</label>
+        <input type="email" th:field="*{correo}">
+        <div class="error" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></div>
+    </div>
+
+    <div class="grupo">
+        <label>Teléfono:</label>
+        <input type="tel" th:field="*{telefono}">
+        <div class="error" th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}"></div>
+    </div>
+
+    <div class="grupo">
+        <label>Cédula:</label>
+        <input type="text" th:field="*{cedula}">
+        <div class="error" th:if="${#fields.hasErrors('cedula')}" th:errors="*{cedula}"></div>
+    </div>
+
+    <div class="grupo">
+        <label>Dirección:</label>
+        <input type="text" th:field="*{direccion}">
+        <div class="error" th:if="${#fields.hasErrors('direccion')}" th:errors="*{direccion}"></div>
+    </div>
+
+    <div class="grupo">
+        <label>Ciudad:</label>
+        <input type="text" th:field="*{ciudad}">
+        <div class="error" th:if="${#fields.hasErrors('ciudad')}" th:errors="*{ciudad}"></div>
+    </div>
+
+    <div class="grupo">
+        <label>Fecha de Nacimiento:</label>
+        <input type="date" th:field="*{fechaNacimiento}">
+        <div class="error" th:if="${#fields.hasErrors('fechaNacimiento')}" th:errors="*{fechaNacimiento}"></div>
+    </div>
+
+    <div class="grupo">
+        <label>Género:</label>
+        <select th:field="*{genero}">
+            <option value="">Selecciona una opción</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Femenino">Femenino</option>
+            <option value="Otro">Otro</option>
+        </select>
+        <div class="error" th:if="${#fields.hasErrors('genero')}" th:errors="*{genero}"></div>
+    </div>
+
+    <div class="grupo">
+        <label>Observaciones:</label>
+        <textarea th:field="*{observaciones}" rows="3"></textarea>
+        <div class="error" th:if="${#fields.hasErrors('observaciones')}" th:errors="*{observaciones}"></div>
+    </div>
+
+    <button type="submit"> Guardar Usuario </button>
+</form>
+</body>
+</html>
